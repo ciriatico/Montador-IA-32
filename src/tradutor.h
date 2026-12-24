@@ -340,7 +340,16 @@ void montador(vector<vector<string>> &programa, std::string file_name){
     std::ofstream outfile (file_name + ".S"); // criar arquivo vazio
 
     std::fstream asm_file; // arquivo com funções em
+    // Aceita rodar de dentro de src/ ou da raiz do projeto
     asm_file.open("asm_file.asm", ios::in);
+    if (!asm_file.is_open()) {
+        asm_file.clear();
+        asm_file.open("src/asm_file.asm", ios::in);
+    }
+    if (!asm_file.is_open()) {
+        cerr << "Erro: asm_file.asm nao encontrado. Rode o montador da raiz do projeto ou de src/." << endl;
+        exit(1);
+    }
 
     while (!asm_file.eof()) { // copiando as funções pra inicio do arquivo
 

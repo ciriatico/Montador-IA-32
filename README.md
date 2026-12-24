@@ -4,6 +4,16 @@ Projeto 2 de Software Básico, disciplina ofertada na Universidade de Brasília 
 ## Descrição ##
 O trabalho implementa um tradutor em C++ da linguagem hipotética vista em aula para código em IA-32 (padrão INTEL). A etapa de pré-processamento do montador da linguagem hipotética é mantida.
 
+## Início rápido ##
+
+Requer `g++`, `make` e `nasm` (Debian/Ubuntu: `sudo apt install g++ make nasm`). Traduz, monta, liga e executa de uma vez:
+
+```bash
+make executar ARQ=tests/equtest.asm
+```
+
+O exemplo lê um número e mostra seus dígitos em binário, do menos para o mais significativo. Abaixo, o passo a passo manual, feito de dentro da pasta `src`.
+
 ## Especificações ##
 O sistema operacional utilizado no desenvolvimento do projeto foi Ubuntu 22.04.1 LTS.
 
@@ -40,3 +50,11 @@ Agora, é preciso ligar o arquivo de saída.
 ### Executar o código ###
 
 <code>./output</code>
+
+---
+
+> **Sobre esta versão:** o projeto original foi feito sem IA. Em 24/12/2026, o repositório foi revitalizado com auxílio de IA (Claude). [Ver a versão original](https://github.com/ciriatico/Montador-IA-32/tree/v1.0.0).
+>
+> O que a IA fez:
+> - Corrigiu um loop infinito, que enchia o disco, ao rodar o montador fora da pasta `src`.
+> - Adicionou `Makefile` e início rápido.
