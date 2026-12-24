@@ -39,3 +39,5 @@
 # generated directories
 bin/
 obj/
+montador
+tests/*.S
